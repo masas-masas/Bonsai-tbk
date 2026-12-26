@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>椿BONSAI倶楽部 | 横浜・本牧で学ぶ、小さな盆栽教室</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans JP & Noto Serif JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Config for Custom Colors & Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        moss: {
+                            DEFAULT: '#3B5249',
+                            dark: '#2A3B34',
+                            light: '#4E6B60'
+                        },
+                        kinari: {
+                            DEFAULT: '#F9F8F4',
+                            dark: '#EFECE3'
+                        },
+                        sage: {
+                            DEFAULT: '#E8EDE9',
+                            light: '#F2F5F3'
+                        },
+                        terracotta: {
+                            DEFAULT: '#A06A4B',
+                            hover: '#8A583C'
+                        },
+                        sumi: '#2C2E2D'
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                        serif: ['"Noto Serif JP"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* カスタム装飾と和紙風の微妙なテクスチャ表現 */
+        body {
+            background-color: #F9F8F4;
+            color: #2C2E2D;
+            font-feature-settings: "palt";
+        }
+        .washi-pattern {
+            background-image: radial-gradient(#3B5249 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+            opacity: 0.04;
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* アコーディオンのスムーズな開閉 */
+        .accordion-content {
+            transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 300px;
+            opacity: 1;
+        }
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-moss selection:text-white">
+
+    <!-- ヘッダーナビゲーション（4項目に整理） -->
+    <header class="sticky top-0 z-50 bg-kinari/95 backdrop-blur-md border-b border-moss/10 transition-all">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- ロゴ・屋号 -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full bg-moss flex items-center justify-center text-kinari shadow-sm group-hover:bg-moss-dark transition-colors">
+                        <!-- 小さな盆栽アイコン SVG -->
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 20v-6m0 0c-2 0-4-1.5-4-3.5S10 7 12 7s4 1.5 4 3.5-2 3.5-4 3.5z"/>
+                            <path d="M7 11c-1.5 0-3-1-3-2.5S5.5 6 7 6"/>
+                            <path d="M17 12c1.5 0 3-1 3-2.5S18.5 7 17 7"/>
+                            <path d="M6 20h12l-1.5 2h-9L6 20z" fill="currentColor" fill-opacity="0.2"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif text-lg sm:text-xl font-bold text-moss tracking-wider block leading-tight">椿BONSAI倶楽部</span>
+                        <span class="text-[10px] sm:text-xs text-sumi/70 tracking-widest block">横浜・本牧の小さな盆栽教室</span>
+                    </div>
+                </a>
+
+                <!-- PC用ナビゲーション -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                    <a href="#home" class="text-sumi hover:text-moss transition-colors py-2">ホーム</a>
+                    <a href="#about" class="text-sumi hover:text-moss transition-colors py-2">教室のご案内</a>
+                    <a href="#news" class="text-sumi hover:text-moss transition-colors py-2">お知らせ・活動風景</a>
+                    <a href="#contact" class="bg-moss hover:bg-moss-dark text-kinari px-5 py-2.5 rounded-full shadow-sm hover:shadow transition-all">
+                        お問い合わせ
+                    </a>
+                </nav>
+
+                <!-- モバイル用ハンバーガーボタン -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-moss hover:bg-sage transition-colors" aria-label="メニューを開く">
+                    <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- モバイル用ドロップダウンメニュー -->
+        <div id="mobile-menu" class="hidden md:hidden bg-kinari border-b border-moss/10 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#home" class="mobile-link block px-4 py-3 rounded-xl text-sumi hover:bg-sage font-medium">ホーム</a>
+            <a href="#about" class="mobile-link block px-4 py-3 rounded-xl text-sumi hover:bg-sage font-medium">教室のご案内</a>
+            <a href="#news" class="mobile-link block px-4 py-3 rounded-xl text-sumi hover:bg-sage font-medium">お知らせ・活動風景</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 mt-2 rounded-xl bg-moss text-kinari text-center font-medium shadow-sm">お問い合わせ・体験申込</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. ヒーロー（ファーストビュー） -->
+        <section id="home" class="relative overflow-hidden bg-gradient-to-b from-sage/60 via-kinari to-kinari pt-12 pb-20 lg:pt-20 lg:pb-28">
+            <div class="absolute inset-0 washi-pattern pointer-events-none"></div>
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- 左：テキストコンテンツ -->
+                    <div class="lg:col-span-7 space-y-6 fade-in-up text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-moss/10 text-moss text-xs sm:text-sm font-medium tracking-wide">
+                            <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+                            初心者歓迎・マンションでも楽しめる四季の盆栽
+                        </div>
+                        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-moss leading-snug tracking-tight">
+                            横浜・本牧で学ぶ、<br class="hidden sm:inline">小さな盆栽教室
+                        </h1>
+                        <p class="text-sm sm:text-base lg:text-lg text-sumi/80 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                            浅く小さな鉢の中に自然の風景を宿す盆栽。基礎からゆったり学べる少人数制の教室です。水やりやお手入れのコツを、暮らしに合わせて丁寧にお伝えします。
+                        </p>
+                        <div class="pt-4 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                            <a href="#contact" class="inline-flex items-center justify-center gap-2 bg-moss hover:bg-moss-dark text-kinari px-8 py-4 rounded-full font-medium shadow-md hover:shadow-lg transition-all text-sm sm:text-base">
+                                <span>体験・見学を申し込む</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                </svg>
+                            </a>
+                            <a href="#about" class="inline-flex items-center justify-center px-8 py-4 rounded-full border border-moss/30 text-moss hover:bg-sage/60 font-medium transition-all text-sm sm:text-base">
+                                教室について見る
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 右：盆栽アートビジュアル（インラインSVG） -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-full max-w-sm sm:max-w-md aspect-square rounded-[2.5rem] bg-gradient-to-br from-sage to-kinari-dark p-6 sm:p-8 shadow-xl border border-white/60 flex items-center justify-center">
+                            <!-- 和モダンな背景の円 -->
+                            <div class="absolute inset-8 rounded-full bg-moss/5"></div>
+                            <svg viewBox="0 0 320 320" class="w-full h-full drop-shadow-md relative z-10" xmlns="http://www.w3.org/2000/svg">
+                                <!-- 柔らかい太陽・月モチーフ -->
+                                <circle cx="230" cy="85" r="36" fill="#A06A4B" fill-opacity="0.16"/>
+                                <!-- 鉢の影 -->
+                                <ellipse cx="160" cy="252" rx="95" ry="12" fill="#3B5249" fill-opacity="0.12"/>
+                                <!-- 盆栽の幹（しなやかな曲線） -->
+                                <path d="M150 225 C140 190, 175 170, 145 140 C125 120, 110 105, 130 85" stroke="#5A4638" stroke-width="16" stroke-linecap="round" fill="none"/>
+                                <path d="M150 185 C180 175, 200 165, 215 150" stroke="#5A4638" stroke-width="10" stroke-linecap="round" fill="none"/>
+                                <path d="M138 148 C110 148, 92 142, 78 130" stroke="#5A4638" stroke-width="9" stroke-linecap="round" fill="none"/>
+                                <!-- 葉の塊（苔グリーン系グラデーション） -->
+                                <g fill="#3B5249">
+                                    <ellipse cx="135" cy="78" rx="42" ry="22"/>
+                                    <ellipse cx="162" cy="86" rx="28" ry="15" fill="#4E6B60"/>
+                                    <ellipse cx="110" cy="86" rx="26" ry="14" fill="#2A3B34"/>
+                                </g>
+                                <g fill="#4E6B60">
+                                    <ellipse cx="218" cy="145" rx="40" ry="18"/>
+                                    <ellipse cx="195" cy="152" rx="26" ry="13" fill="#3B5249"/>
+                                    <ellipse cx="236" cy="152" rx="22" ry="11" fill="#2A3B34"/>
+                                </g>
+                                <g fill="#3B5249">
+                                    <ellipse cx="78" cy="126" rx="36" ry="16"/>
+                                    <ellipse cx="100" cy="132" rx="22" ry="11" fill="#4E6B60"/>
+                                </g>
+                                <!-- 小さな椿の花アクセント -->
+                                <circle cx="145" cy="84" r="6" fill="#A06A4B"/>
+                                <circle cx="205" cy="142" r="5" fill="#A06A4B"/>
+                                <!-- 苔の盛り上がり -->
+                                <path d="M90 222 Q125 208 160 218 Q195 205 230 222 Z" fill="#5D7A62"/>
+                                <!-- 盆栽鉢（テラコッタ・落ち着いた焼き物風） -->
+                                <path d="M75 220 H245 L228 248 H92 Z" fill="#4A3F3A"/>
+                                <rect x="68" y="216" width="184" height="8" rx="4" fill="#3A312D"/>
+                                <rect x="102" y="248" width="22" height="6" rx="2" fill="#3A312D"/>
+                                <rect x="196" y="248" width="22" height="6" rx="2" fill="#3A312D"/>
+                            </svg>
+                            <!-- 小さなラベルバッジ -->
+                            <div class="absolute bottom-5 right-5 bg-white/90 backdrop-blur px-4 py-2 rounded-2xl shadow-sm border border-moss/10 text-xs text-moss font-serif">
+                                手のひらに、四季の景色を
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. コンセプトセクション -->
+        <section class="py-20 bg-white border-y border-moss/5">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <span class="text-xs font-medium tracking-widest text-terracotta uppercase">Concept</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-moss mt-3 mb-8 leading-relaxed">
+                    盆栽って育てるのは難しい、でも。
+                </h2>
+                <div class="space-y-5 text-sm sm:text-base text-sumi/80 leading-loose text-left sm:text-center max-w-2xl mx-auto">
+                    <p>
+                        「毎日のお手入れが大変そう」「専門用語が多そう」というイメージを持たれやすい盆栽ですが、実は基本のリズムさえ掴めば、ベランダや日当たりの良い窓辺でも十分に楽しめます。
+                    </p>
+                    <p>
+                        観葉植物が「緑そのもの」を愛でるものだとすれば、盆栽は浅く小さな鉢の中で、樹の幹や枝ぶり、足元の苔との調和から<strong class="text-moss font-semibold">「自然の縮尺」</strong>を感じて楽しむものです。
+                    </p>
+                    <p>
+                        椿BONSAI倶楽部では、初めての方や女性の方にも気軽に手に取っていただけるよう、難しい決まりごとにとらわれず、季節ごとの変化を一緒に楽しむ時間を大切にしています。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 3つの特徴カード（横3列、スマホで縦1列） -->
+        <section class="py-20 bg-kinari">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-14">
+                    <span class="text-xs font-medium tracking-widest text-terracotta uppercase">Features</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-moss mt-2">
+                        当教室が選ばれる3つの理由
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                    <!-- 特徴1 -->
+                    <div class="bg-white rounded-3xl p-8 shadow-sm border border-moss/10 hover:shadow-md transition-shadow flex flex-col items-center text-center">
+                        <div class="w-16 h-16 rounded-2xl bg-sage flex items-center justify-center text-moss mb-6">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-moss mb-3">初心者でも安心</h3>
+                        <p class="text-sm text-sumi/80 leading-relaxed">
+                            ハサミの持ち方から土の配合、水やりの頻度まで、ゼロから丁寧にお伝えします。道具は教室のものをお使いいただけるので、手ぶらで始められます。
+                        </p>
+                    </div>
+
+                    <!-- 特徴2 -->
+                    <div class="bg-white rounded-3xl p-8 shadow-sm border border-moss/10 hover:shadow-md transition-shadow flex flex-col items-center text-center">
+                        <div class="w-16 h-16 rounded-2xl bg-sage flex items-center justify-center text-moss mb-6">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-moss mb-3">四季を感じる</h3>
+                        <p class="text-sm text-sumi/80 leading-relaxed">
+                            春の新緑、夏の涼やかな苔、秋の紅葉、冬の寒椿や枝ぶり。小さな鉢を通して季節の移ろいを身近に感じ、日々の暮らしにホッとする余白が生まれます。
+                        </p>
+                    </div>
+
+                    <!-- 特徴3 -->
+                    <div class="bg-white rounded-3xl p-8 shadow-sm border border-moss/10 hover:shadow-md transition-shadow flex flex-col items-center text-center">
+                        <div class="w-16 h-16 rounded-2xl bg-sage flex items-center justify-center text-moss mb-6">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-moss mb-3">横浜・本牧でゆったり</h3>
+                        <p class="text-sm text-sumi/80 leading-relaxed">
+                            少人数制のアットホームな雰囲気で、質問もしやすい環境です。マンションや集合住宅でも育てやすいミニ盆栽・小品盆栽を中心に取り扱います。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 教室のご案内サマリー -->
+        <section id="about" class="py-20 bg-sage/50 border-t border-moss/5">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span class="text-xs font-medium tracking-widest text-terracotta uppercase">Information</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-moss mt-2">
+                        教室のご案内
+                    </h2>
+                    <p class="text-sm text-sumi/70 mt-3">
+                        ご自身のペースで通える少人数制の教室です。まずはお気軽に見学・体験にお越しください。
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- 開催エリア・対象 -->
+                    <div class="bg-white rounded-3xl p-7 sm:p-8 shadow-sm border border-moss/10 space-y-6">
+                        <div class="flex items-start gap-4">
+                            <span class="shrink-0 w-10 h-10 rounded-full bg-moss/10 text-moss flex items-center justify-center font-serif font-bold">場</span>
+                            <div>
+                                <h3 class="font-serif font-bold text-moss text-base mb-1">開催エリア</h3>
+                                <p class="text-sm text-sumi/80 leading-relaxed">
+                                    横浜市本牧地区<br>
+                                    <span class="text-xs text-sumi/60">※プライバシー保護のため、詳細な住所・最寄りバス停はお申し込み後にご案内いたします。</span>
+                                </p>
+                            </div>
+                        </div>
+                        <hr class="border-moss/10">
+                        <div class="flex items-start gap-4">
+                            <span class="shrink-0 w-10 h-10 rounded-full bg-moss/10 text-moss flex items-center justify-center font-serif font-bold">対</span>
+                            <div>
+                                <h3 class="font-serif font-bold text-moss text-base mb-1">対象</h3>
+                                <p class="text-sm text-sumi/80 leading-relaxed">
+                                    初心者歓迎・未経験OK<br>
+                                    女性のおひとり参加や、マンションで小さな植物を育てたい方も多く参加されています。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 内容・参加方法 -->
+                    <div class="bg-white rounded-3xl p-7 sm:p-8 shadow-sm border border-moss/10 space-y-6">
+                        <div class="flex items-start gap-4">
+                            <span class="shrink-0 w-10 h-10 rounded-full bg-moss/10 text-moss flex items-center justify-center font-serif font-bold">内</span>
+                            <div>
+                                <h3 class="font-serif font-bold text-moss text-base mb-1">レッスン内容</h3>
+                                <p class="text-sm text-sumi/80 leading-relaxed">
+                                    基礎のお手入れ（水やり・剪定・針金かけ）、植え替え、四季の寄せ植え、苔玉づくりなど季節に合わせたテーマを行います。
+                                </p>
+                            </div>
+                        </div>
+                        <hr class="border-moss/10">
+                        <div class="flex items-start gap-4">
+                            <span class="shrink-0 w-10 h-10 rounded-full bg-moss/10 text-moss flex items-center justify-center font-serif font-bold">参</span>
+                            <div>
+                                <h3 class="font-serif font-bold text-moss text-base mb-1">参加方法・費用目安</h3>
+                                <p class="text-sm text-sumi/80 leading-relaxed">
+                                    体験・見学からお気軽にご参加いただけます。<br>
+                                    <span class="text-xs text-sumi/60">※会費や材料費の詳細は、季節の教材に合わせてご案内しています。</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. お知らせ・活動風景セクション -->
+        <section id="news" class="py-20 bg-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- お知らせリスト -->
+                <div class="max-w-4xl mx-auto mb-20">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-2">
+                        <div>
+                            <span class="text-xs font-medium tracking-widest text-terracotta uppercase">News</span>
+                            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-moss mt-1">お知らせ</h2>
+                        </div>
+                        <span class="text-xs text-sumi/60">最新の開催予定・ご連絡事項</span>
+                    </div>
+
+                    <ul class="divide-y divide-moss/10 border-y border-moss/10">
+                        <li class="py-5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 hover:bg-kinari/60 px-3 rounded-xl transition-colors">
+                            <div class="flex items-center gap-3 shrink-0">
+                                <time class="text-xs text-sumi/60 font-mono">2026.12.18</time>
+                                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-moss/10 text-moss font-medium">お知らせ</span>
+                            </div>
+                            <p class="text-sm text-sumi/90 font-medium">ホームページをリニューアルしました。体験・見学のお申し込みをお待ちしております。</p>
+                        </li>
+                        <li class="py-5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 hover:bg-kinari/60 px-3 rounded-xl transition-colors">
+                            <div class="flex items-center gap-3 shrink-0">
+                                <time class="text-xs text-sumi/60 font-mono">2026.12.05</time>
+                                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-terracotta/15 text-terracotta font-medium">教室予定</span>
+                            </div>
+                            <p class="text-sm text-sumi/90 font-medium">1月の「寒椿と苔のミニ盆栽づくり」体験参加を受け付けています（少人数・先着順）。</p>
+                        </li>
+                        <li class="py-5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 hover:bg-kinari/60 px-3 rounded-xl transition-colors">
+                            <div class="flex items-center gap-3 shrink-0">
+                                <time class="text-xs text-sumi/60 font-mono">2026.11.12</time>
+                                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-sage text-moss font-medium">活動記録</span>
+                            </div>
+                            <p class="text-sm text-sumi/90 font-medium">秋の紅葉モミジの手入れ会を開催しました。参加者の皆さま、ありがとうございました。</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 季節の活動風景ギャラリー（SVG＋グラデーションカード） -->
+                <div>
+                    <div class="text-center mb-10">
+                        <span class="text-xs font-medium tracking-widest text-terracotta uppercase">Gallery</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-moss mt-1">季節の活動風景</h2>
+                        <p class="text-sm text-sumi/70 mt-2">鉢の中でめぐる四季折々の表情</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- 春 -->
+                        <div class="rounded-3xl overflow-hidden border border-moss/10 shadow-sm bg-kinari group">
+                            <div class="aspect-[4/3] bg-gradient-to-br from-[#DCE8D8] via-[#EEF3EC] to-[#F7ECEC] relative flex items-center justify-center p-6">
+                                <svg class="w-32 h-32 transform group-hover:scale-105 transition-transform duration-500" viewBox="0 0 120 120" fill="none">
+                                    <path d="M58 85 C55 68, 68 58, 55 44" stroke="#5A4638" stroke-width="6" stroke-linecap="round"/>
+                                    <ellipse cx="52" cy="40" rx="22" ry="11" fill="#6F9A70"/>
+                                    <ellipse cx="70" cy="46" rx="14" ry="8" fill="#88B084"/>
+                                    <circle cx="48" cy="36" r="4" fill="#E8A5A5"/>
+                                    <circle cx="66" cy="42" r="3.5" fill="#E8A5A5"/>
+                                    <path d="M30 85 H90 L82 98 H38 Z" fill="#8C7E75"/>
+                                    <rect x="26" y="82" width="68" height="4" rx="2" fill="#70645C"/>
+                                </svg>
+                                <span class="absolute top-4 left-4 bg-white/85 backdrop-blur px-3 py-1 rounded-full text-xs font-serif text-moss font-bold">春・新緑と芽吹き</span>
+                            </div>
+                            <div class="p-5">
+                                <h3 class="font-serif font-bold text-moss mb-1">植え替えと芽出しの季節</h3>
+                                <p class="text-xs text-sumi/75 leading-relaxed">柔らかな若葉が開く春。小さな鉢に新しい土を入れ、樹の成長を促します。</p>
+                            </div>
+                        </div>
+
+                        <!-- 秋 -->
+                        <div class="rounded-3xl overflow-hidden border border-moss/10 shadow-sm bg-kinari group">
+                            <div class="aspect-[4/3] bg-gradient-to-br from-[#F3E2D2] via-[#F7EFE6] to-[#E9DFD3] relative flex items-center justify-center p-6">
+                                <svg class="w-32 h-32 transform group-hover:scale-105 transition-transform duration-500" viewBox="0 0 120 120" fill="none">
+                                    <path d="M60 85 C58 65, 45 55, 62 40" stroke="#4D3A2D" stroke-width="6" stroke-linecap="round"/>
+                                    <ellipse cx="64" cy="38" rx="24" ry="12" fill="#B55B3C"/>
+                                    <ellipse cx="46" cy="48" rx="16" ry="9" fill="#C97A4B"/>
+                                    <ellipse cx="76" cy="48" rx="14" ry="8" fill="#A04A2E"/>
+                                    <path d="M30 85 H90 L82 98 H38 Z" fill="#4E4742"/>
+                                    <rect x="26" y="82" width="68" height="4" rx="2" fill="#3B3531"/>
+                                </svg>
+                                <span class="absolute top-4 left-4 bg-white/85 backdrop-blur px-3 py-1 rounded-full text-xs font-serif text-terracotta font-bold">秋・紅葉と実もの</span>
+                            </div>
+                            <div class="p-5">
+                                <h3 class="font-serif font-bold text-moss mb-1">彩りを楽しむ紅葉モミジ</h3>
+                                <p class="text-xs text-sumi/75 leading-relaxed">少しずつ赤や橙に色づく葉を眺めながら、秋の手入れと剪定を学びます。</p>
+                            </div>
+                        </div>
+
+                        <!-- 冬 -->
+                        <div class="rounded-3xl overflow-hidden border border-moss/10 shadow-sm bg-kinari group">
+                            <div class="aspect-[4/3] bg-gradient-to-br from-[#DCE2E3] via-[#EEF1F0] to-[#E6EAE7] relative flex items-center justify-center p-6">
+                                <svg class="w-32 h-32 transform group-hover:scale-105 transition-transform duration-500" viewBox="0 0 120 120" fill="none">
+                                    <path d="M62 85 C60 66, 72 56, 54 42" stroke="#4A413B" stroke-width="6" stroke-linecap="round"/>
+                                    <ellipse cx="52" cy="40" rx="20" ry="10" fill="#2F453B"/>
+                                    <ellipse cx="68" cy="48" rx="15" ry="8" fill="#3B5249"/>
+                                    <circle cx="58" cy="42" r="6" fill="#B54949"/>
+                                    <circle cx="58" cy="42" r="2" fill="#E8C97A"/>
+                                    <path d="M30 85 H90 L82 98 H38 Z" fill="#5D6B68"/>
+                                    <rect x="26" y="82" width="68" height="4" rx="2" fill="#46524F"/>
+                                </svg>
+                                <span class="absolute top-4 left-4 bg-white/85 backdrop-blur px-3 py-1 rounded-full text-xs font-serif text-moss font-bold">冬・寒椿と寒樹</span>
+                            </div>
+                            <div class="p-5">
+                                <h3 class="font-serif font-bold text-moss mb-1">凛とした枝ぶりと椿の花</h3>
+                                <p class="text-xs text-sumi/75 leading-relaxed">葉を落とした樹の美しいシルエットや、冬の空気の中で咲く椿を楽しみます。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. お問い合わせ・体験申込セクション（Googleフォーム風モック） -->
+        <section id="contact" class="py-20 bg-sage/60 border-t border-moss/10">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <span class="text-xs font-medium tracking-widest text-terracotta uppercase">Contact</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-moss mt-2">
+                        お問い合わせ・体験申込
+                    </h2>
+                    <p class="text-sm text-sumi/80 mt-3 leading-relaxed">
+                        体験レッスンのご予約、見学のご希望、ご質問などお気軽にお送りください。<br class="hidden sm:inline">
+                        通常2〜3日以内にご返信いたします。
+                    </p>
+                </div>
+
+                <!-- フォームカード -->
+                <div class="bg-white rounded-3xl shadow-md border border-moss/10 overflow-hidden">
+                    <div class="h-2.5 bg-moss"></div>
+                    <form id="demo-contact-form" class="p-6 sm:p-10 space-y-6">
+                        <!-- お名前 -->
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-moss mb-2">
+                                お名前 <span class="text-terracotta text-xs ml-1">必須</span>
+                            </label>
+                            <input type="text" id="name" required placeholder="例：横浜 花子"
+                                class="w-full px-4 py-3 rounded-xl bg-kinari border border-moss/20 text-sm focus:outline-none focus:ring-2 focus:ring-moss/40 focus:border-moss transition-all">
+                        </div>
+
+                        <!-- メールアドレス -->
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-moss mb-2">
+                                メールアドレス <span class="text-terracotta text-xs ml-1">必須</span>
+                            </label>
+                            <input type="email" id="email" required placeholder="例：example@mail.com"
+                                class="w-full px-4 py-3 rounded-xl bg-kinari border border-moss/20 text-sm focus:outline-none focus:ring-2 focus:ring-moss/40 focus:border-moss transition-all">
+                        </div>
+
+                        <!-- ご希望の内容 -->
+                        <div>
+                            <span class="block text-sm font-medium text-moss mb-2">
+                                ご希望の内容 <span class="text-terracotta text-xs ml-1">必須</span>
+                            </span>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <label class="flex items-center gap-2.5 p-3 rounded-xl border border-moss/20 bg-kinari cursor-pointer hover:bg-sage/50 transition-colors">
+                                    <input type="radio" name="inquiryType" value="体験レッスン" checked class="text-moss focus:ring-moss">
+                                    <span class="text-sm text-sumi">体験レッスン</span>
+                                </label>
+                                <label class="flex items-center gap-2.5 p-3 rounded-xl border border-moss/20 bg-kinari cursor-pointer hover:bg-sage/50 transition-colors">
+                                    <input type="radio" name="inquiryType" value="見学" class="text-moss focus:ring-moss">
+                                    <span class="text-sm text-sumi">見学</span>
+                                </label>
+                                <label class="flex items-center gap-2.5 p-3 rounded-xl border border-moss/20 bg-kinari cursor-pointer hover:bg-sage/50 transition-colors">
+                                    <input type="radio" name="inquiryType" value="ご質問" class="text-moss focus:ring-moss">
+                                    <span class="text-sm text-sumi">ご質問</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 盆栽経験の有無 -->
+                        <div>
+                            <label for="experience" class="block text-sm font-medium text-moss mb-2">
+                                盆栽のご経験
+                            </label>
+                            <select id="experience" class="w-full px-4 py-3 rounded-xl bg-kinari border border-moss/20 text-sm focus:outline-none focus:ring-2 focus:ring-moss/40 focus:border-moss transition-all">
+                                <option value="初めて（未経験）">初めて（未経験）</option>
+                                <option value="少しだけ育てたことがある">少しだけ育てたことがある</option>
+                                <option value="現在育てている">現在育てている</option>
+                            </select>
+                        </div>
+
+                        <!-- 希望曜日・メッセージ -->
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-moss mb-2">
+                                ご希望の曜日・メッセージ
+                            </label>
+                            <textarea id="message" rows="4" placeholder="例：平日の午前中または土曜日の参加を希望しています。初心者ですがよろしくお願いします。"
+                                class="w-full px-4 py-3 rounded-xl bg-kinari border border-moss/20 text-sm focus:outline-none focus:ring-2 focus:ring-moss/40 focus:border-moss transition-all resize-none"></textarea>
+                        </div>
+
+                        <!-- 送信ボタン -->
+                        <div class="pt-2">
+                            <button type="submit" class="w-full bg-moss hover:bg-moss-dark text-kinari font-medium py-4 rounded-full shadow-md hover:shadow-lg transition-all text-sm sm:text-base">
+                                この内容で送信する（デモ）
+                            </button>
+                            <p class="text-center text-[11px] text-sumi/60 mt-3">
+                                ※こちらはモックサイトのため、実際にメールは送信されません。
+                            </p>
+                        </div>
+                    </form>
+
+                    <!-- 送信完了メッセージ（初期は非表示） -->
+                    <div id="form-success-message" class="hidden p-10 text-center space-y-4">
+                        <div class="w-16 h-16 rounded-full bg-sage text-moss mx-auto flex items-center justify-center">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-moss">送信ありがとうございます（デモ）</h3>
+                        <p class="text-sm text-sumi/80 leading-relaxed max-w-md mx-auto">
+                            お問い合わせを受け付けました。<br>
+                            実際の運用では、ここにGoogleフォームの回答送信完了メッセージが表示されます。
+                        </p>
+                        <button type="button" id="reset-form-btn" class="mt-4 inline-flex items-center px-6 py-2.5 rounded-full border border-moss/30 text-moss text-sm hover:bg-sage transition-colors">
+                            フォームに戻る
+                        </button>
+                    </div>
+                </div>
+
+                <!-- よくある質問（アコーディオン） -->
+                <div class="mt-16">
+                    <h3 class="font-serif text-xl font-bold text-moss text-center mb-6">よくある質問</h3>
+                    <div class="space-y-3" id="faq-accordion">
+                        <!-- FAQ 1 -->
+                        <div class="accordion-item bg-white rounded-2xl border border-moss/10 overflow-hidden shadow-sm">
+                            <button type="button" class="accordion-trigger w-full px-6 py-4 text-left flex justify-between items-center gap-4">
+                                <span class="text-sm font-medium text-moss">手ぶらで参加できますか？</span>
+                                <svg class="accordion-icon w-5 h-5 text-moss/60 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="px-6 pb-5 text-sm text-sumi/80 leading-relaxed border-t border-moss/5 pt-3">
+                                    はい、ハサミやピンセットなどの基本的な道具は教室でご用意しています。作品を持ち帰るための袋のみお持ちいただくと安心です。
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 2 -->
+                        <div class="accordion-item bg-white rounded-2xl border border-moss/10 overflow-hidden shadow-sm">
+                            <button type="button" class="accordion-trigger w-full px-6 py-4 text-left flex justify-between items-center gap-4">
+                                <span class="text-sm font-medium text-moss">どのような服装で行けばよいですか？</span>
+                                <svg class="accordion-icon w-5 h-5 text-moss/60 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="px-6 pb-5 text-sm text-sumi/80 leading-relaxed border-t border-moss/5 pt-3">
+                                    土や水を扱いますので、多少汚れても良い動きやすい服装、またはエプロンのご持参をおすすめしています。
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 3 -->
+                        <div class="accordion-item bg-white rounded-2xl border border-moss/10 overflow-hidden shadow-sm">
+                            <button type="button" class="accordion-trigger w-full px-6 py-4 text-left flex justify-between items-center gap-4">
+                                <span class="text-sm font-medium text-moss">返信の目安はどれくらいですか？</span>
+                                <svg class="accordion-icon w-5 h-5 text-moss/60 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="px-6 pb-5 text-sm text-sumi/80 leading-relaxed border-t border-moss/5 pt-3">
+                                    通常2〜3日以内にご返信いたします。数日経っても連絡がない場合は、迷惑メールフォルダをご確認のうえ再度ご連絡ください。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 7. フッター -->
+    <footer class="bg-moss text-kinari py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+            <div class="font-serif text-xl font-bold tracking-wider">椿BONSAI倶楽部</div>
+            <p class="text-xs sm:text-sm text-kinari/80 tracking-widest">横浜・本牧の小さな盆栽教室</p>
+            <div class="pt-4 border-t border-kinari/15 flex flex-wrap justify-center gap-6 text-xs text-kinari/75">
+                <a href="#home" class="hover:text-white transition-colors">ホーム</a>
+                <a href="#about" class="hover:text-white transition-colors">教室のご案内</a>
+                <a href="#news" class="hover:text-white transition-colors">お知らせ・活動風景</a>
+                <a href="#contact" class="hover:text-white transition-colors">お問い合わせ</a>
+            </div>
+            <p class="text-[11px] text-kinari/50 pt-4">
+                &copy; 2026 椿BONSAI倶楽部. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- インタラクション用JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // モバイルメニューの開閉制御
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                // リンククリック時に自動でメニューを閉じる
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+
+            // FAQアコーディオンの開閉制御
+            const accordionItems = document.querySelectorAll('.accordion-item');
+            accordionItems.forEach(item => {
+                const trigger = item.querySelector('.accordion-trigger');
+                trigger.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+                    // 他の項目を閉じる
+                    accordionItems.forEach(other => other.classList.remove('active'));
+                    if (!isActive) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+
+            // お問い合わせフォームのデモ送信処理
+            const form = document.getElementById('demo-contact-form');
+            const successMessage = document.getElementById('form-success-message');
+            const resetBtn = document.getElementById('reset-form-btn');
+
+            if (form && successMessage && resetBtn) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    form.classList.add('hidden');
+                    successMessage.classList.remove('hidden');
+                });
+
+                resetBtn.addEventListener('click', () => {
+                    form.reset();
+                    successMessage.classList.add('hidden');
+                    form.classList.remove('hidden');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
