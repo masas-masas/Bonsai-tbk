@@ -1,5 +1,6 @@
-name = "tsubaki-bonsai"
+name = "bonsai-tbk"
 compatibility_date = "2026-12-26"
 
 [assets]
 directory = "./"
+not_found_handling = "single-page-application"
